@@ -1,0 +1,27 @@
+project_name   = "ehs-saas-ai-api"
+environment    = "stage"
+aws_region = "us-west-1"
+
+log_retention_days = 90
+s3_log_lifecycle_days_to_glacier = 90
+s3_log_lifecycle_days_to_expire  = 365
+
+lambda_memory_mb       = 2048
+lambda_timeout_seconds = 120
+lambda_artifact_bucket  = ""
+lambda_layer_core_s3_key = ""
+lambda_layer_providers_s3_key = ""
+lambda_code_s3_key     = ""
+
+enable_dynamodb_streams = false
+allowed_api_cidrs       = ["0.0.0.0/0"]
+ehs_api_base_url        = "https://api-staging.napsehs.com"
+ehs_auth_base_url       = "https://saas-auth-api-staging.napsehs.com"
+ehs_auth_token_path     = "/api/token/"
+ehs_auth_verify_path    = "/api/token/verify/"
+
+route53_zone_id = ""
+api_subdomain   = "ia"
+cors_origins    = ["*"]
+
+tags = {}

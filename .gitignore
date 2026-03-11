@@ -1,0 +1,90 @@
+# ignore de swagger documentations
+
+# swagger versions included
+data/*
+!data/swagger_versions/
+!data/swagger_versions/swagger_more_descriptive_permits.json
+
+# experimental
+**draft**.py
+
+# Byte-compiled / optimized / dll files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.so
+
+# Distributions and packaging
+.Python
+build/
+dist/
+develop-eggs/
+*.egg-info
+.installed.cfg
+*.egg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-arg.txt
+
+# Unit test / coverage reports
+.coverage
+.tox/
+.nox/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+.DS_Store
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Specific to LLM projects
+# Large files, models, data
+*.bin
+*.pt
+*.pth
+*.h5
+*.onnx
+*.safetensors
+*.gguf
+*.jsonl
+*.csv
+*.tsv
+*.parquet
+models/
+checkpoints/
+runs/
+logs/
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+.flaskenv
+
+# Database files
+*.sqlite3
+*.db
+
+# OS generated files
+Thumbs.db
+
+# Docker
+Dockerfile.bak
+
+# Terraform
+.terraform/
+*.tfplan
+*.tfstate
+*.tfstate.backup
+
+# Any other sensitive or generated files
+output/

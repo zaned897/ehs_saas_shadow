@@ -1,0 +1,40 @@
+[[source]]
+
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+
+fastapi = "*"
+mangum = "*"
+python-dotenv = "*"
+requests = "*"
+pydantic = "*"
+boto3 = "*"
+langgraph = "*"
+langchain-openai = "*"
+langchain-anthropic = "*"
+langchain-groq = "*"
+langchain-mistralai = "*"
+langchain-community = "*"
+langchain-core = "*"
+langgraph-checkpoint-postgres = "*"
+langgraph-dynamodb-checkpoint = "*"
+psycopg-pool = "*"
+psycopg = "*"
+psycopg-binary = "*"
+
+[dev-packages]
+pytest = "*"
+ruff = "*"
+uvicorn = {extras = ["standard"], version = "*"}
+
+[requires]
+python_version = "3.12"
+
+[scripts]
+
+dev = "uvicorn src.api.main:app --reload"
+init-db = "python -m src.utils.init_db"
+setup = "cmd /c 'pipenv install --dev && pipenv run init-db'"

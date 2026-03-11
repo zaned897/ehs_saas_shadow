@@ -1,0 +1,47 @@
+#!/usr/bin/env sh
+set -e
+
+ROOT_DIR=$(CDPATH= cd -- "$(dirname "$0")/.." && pwd)
+COMMAND=${1:-}
+
+usage() {
+  echo "Usage:"
+  echo "  bin/ehs up       Start API and Postgres (passthrough)"
+  echo "  bin/ehs down     Stop stack"
+  echo "  bin/ehs build    Build image"
+  echo "  bin/ehs logs     Follow logs"
+  echo "  bin/ehs restart  Restart stack"
+  echo "  bin/ehs ps       List containers"
+}
+
+COMPOSE_FILES="-f $ROOT_DIR/docker-compose.yml -f $ROOT_DIR/docker-compose.postgres.yml"
+ENV_FILE="$ROOT_DIR/.env.passthrough"
+
+case "$COMMAND" in
+  up)
+    cp "$ENV_FILE" "$ROOT_DIR/.env"
+    docker compose $COMPOSE_FILES up --build
+    ;;
+  down)
+    docker compose $COMPOSE_FILES down
+    ;;
+  build)
+    cp "$ENV_FILE" "$ROOT_DIR/.env"
+    docker compose $COMPOSE_FILES build
+    ;;
+  logs)
+    docker compose $COMPOSE_FILES logs -f
+    ;;
+  restart)
+    cp "$ENV_FILE" "$ROOT_DIR/.env"
+    docker compose $COMPOSE_FILES down
+    docker compose $COMPOSE_FILES up --build
+    ;;
+  ps)
+    docker compose $COMPOSE_FILES ps
+    ;;
+  *)
+    usage
+    exit 1
+    ;;
+esac
